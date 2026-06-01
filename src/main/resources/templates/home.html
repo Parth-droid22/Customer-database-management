@@ -1,0 +1,201 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+  layout:decorate="layout"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <title>Home — Customer App</title>
+  </head>
+  <body>
+    <div layout:fragment="content">
+      <div class="hero-section text-center py-mt-">
+        <div class="hero-badge mb-">
+          <span class="badge-dot"></span>
+          Customer Management System
+        </div>
+
+        <h1 class="hero-title">
+          Manage Your<br /><span class="hero-accent">Customers</span>
+        </h1>
+
+        <p class="hero-sub">
+          Add, view and manage customer records through a clean multi-step
+          workflow.
+        </p>
+
+        <div class="d-flex justify-content-center gap-mt-">
+          <a class="hero-btn-primary" th:href="@{/customer/name}">
+            <i class="bi bi-person-plus me-"></i>Add Customer
+          </a>
+          <a class="hero-btn-secondary" th:href="@{/users}">
+            <i class="bi bi-table me-"></i>View All Users
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick stats strip -->
+      <div class="stats-strip mt-">
+        <div class="stat-item">
+          <span class="stat-icon"><i class="bi bi-person-check"></i></span>
+          <div>
+            <div class="stat-label">Multi-step</div>
+            <div class="stat-value">-Step Wizard</div>
+          </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-icon accent2"
+            ><i class="bi bi-shield-check"></i
+          ></span>
+          <div>
+            <div class="stat-label">Identity</div>
+            <div class="stat-value">Proof Verified</div>
+          </div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-item">
+          <span class="stat-icon accent3"><i class="bi bi-database"></i></span>
+          <div>
+            <div class="stat-label">Storage</div>
+            <div class="stat-value">Persistent DB</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .hero-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.rem;
+        background: rgba(08, 99, 55, 0.);
+        border: px solid rgba(08, 99, 55, 0.5);
+        border-radius: 0px;
+        padding: 0.rem rem;
+        font-size: 0.78rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: px;
+        color: #9b95ff;
+      }
+      .badge-dot {
+        width: 6px;
+        height: 6px;
+        background: #6c63ff;
+        border-radius: 0%;
+        box-shadow: 0 0 8px #6c63ff;
+        animation: pulse s ease-in-out infinite;
+      }
+      .hero-title {
+        font-family: "Syne", sans-serif;
+        font-size: clamp(.rem, 6vw, .rem);
+        font-weight: 800;
+        line-height: .;
+        letter-spacing: -px;
+        color: #e8e8f0;
+        margin-bottom: rem;
+      }
+      .hero-accent {
+        background: linear-gradient(35deg, #6c63ff, #3e97b);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+      }
+      .hero-sub {
+        color: #6b6b80;
+        font-size: .05rem;
+        max-width: 20px;
+        margin: 0 auto;
+        line-height: .6;
+      }
+      .hero-btn-primary {
+        background: #6c63ff;
+        color: #fff;
+        text-decoration: none;
+        padding: 0.75rem .75rem;
+        border-radius: 2px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.s;
+        box-shadow: 0 px 0px rgba(08, 99, 55, 0.5);
+      }
+      .hero-btn-primary:hover {
+        background: #7c74ff;
+        color: #fff;
+        transform: translateY(-px);
+        box-shadow: 0 8px 0px rgba(08, 99, 55, 0.);
+      }
+      .hero-btn-secondary {
+        background: rgba(55, 55, 55, 0.06);
+        border: px solid rgba(55, 55, 55, 0.);
+        color: #e8e8f0;
+        text-decoration: none;
+        padding: 0.75rem .75rem;
+        border-radius: 2px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.s;
+      }
+      .hero-btn-secondary:hover {
+        background: rgba(55, 55, 55, 0.);
+        color: #fff;
+        transform: translateY(-px);
+      }
+      .stats-strip {
+        background: #3131a;
+        border: px solid rgba(55, 55, 55, 0.07);
+        border-radius: 6px;
+        padding: .rem rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: .rem;
+        flex-wrap: wrap;
+      }
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 0.85rem;
+      }
+      .stat-icon {
+        width: 2px;
+        height: 2px;
+        background: rgba(08, 99, 55, 0.2);
+        border-radius: 0px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: .rem;
+        color: #6c63ff;
+      }
+      .stat-icon.accent2 {
+        background: rgba(55, 01, 32, 0.2);
+        color: #ff6584;
+      }
+      .stat-icon.accent3 {
+        background: rgba(67, 33, 23, 0.2);
+        color: #3e97b;
+      }
+      .stat-label {
+        font-size: 0.72rem;
+        color: #6b6b80;
+        text-transform: uppercase;
+        letter-spacing: 0.px;
+        font-weight: 600;
+      }
+      .stat-value {
+        font-size: 0.9rem;
+        font-weight: 700;
+        color: #e8e8f0;
+        margin-top: px;
+      }
+      .stat-divider {
+        width: px;
+        height: 6px;
+        background: rgba(55, 55, 55, 0.08);
+      }
+    </style>
+  </body>
+</html>

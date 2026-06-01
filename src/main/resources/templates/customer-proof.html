@@ -1,0 +1,78 @@
+<!doctype html>
+
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+  layout:decorate="layout"
+>
+  <body>
+    <div layout:fragment="content">
+      <div class="wizard-wrap">
+        ```
+        <!-- STEPPER -->
+        <div class="stepper mb-4">
+          <div class="step done">
+            <span class="step-num">✓</span><span>Name</span>
+          </div>
+          <div class="step done">
+            <span class="step-num">✓</span><span>Details</span>
+          </div>
+          <div class="step done">
+            <span class="step-num">✓</span><span>Contact</span>
+          </div>
+          <div class="step done">
+            <span class="step-num">✓</span><span>Address</span>
+          </div>
+          <div class="step active">
+            <span class="step-num">5</span><span>Proof</span>
+          </div>
+        </div>
+        <label>
+          Enter
+          <span th:text="${user.proof != null ? user.proof : 'ID'}"></span>
+          Number
+        </label>
+        <!-- CARD -->
+        <div class="card p-4">
+          <h3>Identity Proof</h3>
+          <p>Select a document and enter its number.</p>
+
+          <form th:action="@{/customer/save}" th:object="${user}" method="post">
+            <!-- hidden fields -->
+            <input type="hidden" th:field="*{gender}" />
+            <input type="hidden" th:field="*{name}" />
+            <input type="hidden" th:field="*{email}" />
+            <input type="hidden" th:field="*{dob}" />
+            <input type="hidden" th:field="*{phone}" />
+            <input type="hidden" th:field="*{address}" />
+
+            <!-- PROOF -->
+            <div class="mb-3">
+              <label>Select Proof</label><br />
+
+              <input type="radio" th:field="*{proof}" value="Aadhar" /> Aadhar
+              <input type="radio" th:field="*{proof}" value="PAN" /> PAN
+              <input type="radio" th:field="*{proof}" value="Passport" />
+              Passport
+            </div>
+
+            <!-- ALWAYS VISIBLE INPUT (NO JS NEEDED) -->
+            <div class="mb-3">
+              <label>Enter ID Number</label>
+              <input
+                type="text"
+                th:field="*{proofNumber}"
+                class="form-control"
+                placeholder="Enter ID number"
+                required
+              />
+            </div>
+
+            <button class="btn btn-success w-100">Submit</button>
+          </form>
+        </div>
+        ```
+      </div>
+    </div>
+  </body>
+</html>

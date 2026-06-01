@@ -1,0 +1,338 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Customer App</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      th:href="@{https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css}"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css"
+    />
+
+    <style>
+      :root {
+        --bg: #0a0a0f;
+        --surface: #13131a;
+        --surface2: #1c1c27;
+        --border: rgba(255, 255, 255, 0.07);
+        --accent: #6c63ff;
+        --accent2: #ff6584;
+        --accent3: #43e97b;
+        --text: #e8e8f0;
+        --muted: #6b6b80;
+        --radius: 16px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: "DM Sans", sans-serif;
+        min-height: 100vh;
+        background-image:
+          radial-gradient(
+            ellipse 80% 60% at 20% -10%,
+            rgba(108, 99, 255, 0.12) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse 60% 50% at 80% 110%,
+            rgba(67, 233, 123, 0.07) 0%,
+            transparent 60%
+          );
+      }
+
+      /* ── Navbar ─────────────────────────────────── */
+      .navbar {
+        background: rgba(13, 13, 20, 0.85);
+        backdrop-filter: blur(20px);
+        border-bottom: 1px solid var(--border);
+        padding: 0.9rem 0;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .navbar-brand {
+        font-family: "Syne", sans-serif;
+        font-weight: 800;
+        font-size: 1.25rem;
+        color: var(--text) !important;
+        letter-spacing: -0.5px;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .brand-dot {
+        width: 8px;
+        height: 8px;
+        background: var(--accent);
+        border-radius: 50%;
+        display: inline-block;
+        box-shadow: 0 0 10px var(--accent);
+        animation: pulse 2s ease-in-out infinite;
+      }
+
+      @keyframes pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.6;
+          transform: scale(0.85);
+        }
+      }
+
+      .nav-link-custom {
+        color: var(--muted) !important;
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        padding: 0.45rem 1rem;
+        border-radius: 8px;
+        transition: all 0.2s;
+        letter-spacing: 0.2px;
+      }
+
+      .nav-link-custom:hover {
+        color: var(--text) !important;
+        background: var(--surface2);
+      }
+
+      .btn-nav-cta {
+        background: var(--accent);
+        color: #fff !important;
+        font-size: 0.875rem;
+        font-weight: 600;
+        padding: 0.45rem 1.2rem;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: all 0.2s;
+        box-shadow: 0 0 20px rgba(108, 99, 255, 0.3);
+      }
+
+      .btn-nav-cta:hover {
+        background: #7c74ff;
+        box-shadow: 0 0 30px rgba(108, 99, 255, 0.5);
+        transform: translateY(-1px);
+      }
+
+      /* ── Cards ───────────────────────────────────── */
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: var(--radius);
+        color: var(--text);
+        box-shadow: 0 8px 40px rgba(0, 0, 0, 0.4);
+      }
+
+      /* ── Form Controls ───────────────────────────── */
+      .form-control,
+      .form-select {
+        background: var(--surface2);
+        border: 1px solid var(--border);
+        color: var(--text);
+        border-radius: 10px;
+        padding: 0.7rem 1rem;
+        font-size: 0.9rem;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      .form-control:focus,
+      .form-select:focus {
+        background: var(--surface2);
+        border-color: var(--accent);
+        color: var(--text);
+        box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.2);
+        outline: none;
+      }
+
+      .form-control::placeholder {
+        color: var(--muted);
+      }
+
+      .form-label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: var(--muted);
+        margin-bottom: 0.4rem;
+      }
+
+      textarea.form-control {
+        resize: vertical;
+        min-height: 100px;
+      }
+
+      /* ── Buttons ─────────────────────────────────── */
+      .btn-primary {
+        background: var(--accent);
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        padding: 0.65rem 1.5rem;
+        letter-spacing: 0.3px;
+        transition: all 0.2s;
+        box-shadow: 0 4px 15px rgba(108, 99, 255, 0.3);
+      }
+
+      .btn-primary:hover {
+        background: #7c74ff;
+        transform: translateY(-1px);
+        box-shadow: 0 6px 20px rgba(108, 99, 255, 0.45);
+      }
+
+      .btn-success {
+        background: var(--accent3);
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        color: #0a0a0f;
+        padding: 0.65rem 1.5rem;
+        transition: all 0.2s;
+        box-shadow: 0 4px 15px rgba(67, 233, 123, 0.25);
+      }
+
+      .btn-success:hover {
+        background: #5af58e;
+        color: #0a0a0f;
+        transform: translateY(-1px);
+      }
+
+      .btn-warning {
+        background: #f6c90e;
+        border: none;
+        border-radius: 8px;
+        color: #0a0a0f;
+        font-weight: 600;
+        font-size: 0.8rem;
+        padding: 0.35rem 0.9rem;
+        transition: all 0.2s;
+      }
+
+      .btn-danger {
+        background: rgba(255, 101, 132, 0.15);
+        border: 1px solid rgba(255, 101, 132, 0.3);
+        color: var(--accent2);
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 0.8rem;
+        padding: 0.35rem 0.9rem;
+        transition: all 0.2s;
+      }
+
+      .btn-danger:hover {
+        background: rgba(255, 101, 132, 0.25);
+        color: #ff8fa3;
+      }
+
+      /* ── Tables ──────────────────────────────────── */
+      .table {
+        color: var(--text);
+        border-color: var(--border);
+      }
+
+      .table thead th {
+        background: var(--surface2);
+        border-color: var(--border);
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--muted);
+        padding: 0.85rem 1rem;
+      }
+
+      .table tbody td {
+        border-color: var(--border);
+        padding: 0.85rem 1rem;
+        vertical-align: middle;
+        font-size: 0.9rem;
+      }
+
+      .table tbody tr {
+        transition: background 0.15s;
+      }
+
+      .table tbody tr:hover {
+        background: var(--surface2);
+      }
+
+      /* ── Page fade-in ────────────────────────────── */
+      .container.mt-4 > section {
+        animation: fadeUp 0.45s ease both;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      /* ── Validation ──────────────────────────────── */
+      .text-danger {
+        font-size: 0.78rem;
+        margin-top: 0.3rem;
+        color: var(--accent2) !important;
+      }
+    </style>
+  </head>
+
+  <body>
+    <nav class="navbar navbar-expand-lg">
+      <div class="container">
+        <a class="navbar-brand" th:href="@{/}">
+          <span class="brand-dot"></span>
+          Customer App
+        </a>
+
+        <div class="ms-auto d-flex align-items-center gap-2">
+          <a class="nav-link-custom" th:href="@{/}">
+            <i class="bi bi-house me-1"></i>Home
+          </a>
+          <a class="nav-link-custom" th:href="@{/users}">
+            <i class="bi bi-people me-1"></i>Users
+          </a>
+          <a class="btn-nav-cta" th:href="@{/customer/name}">
+            <i class="bi bi-person-plus me-1"></i>Add Customer
+          </a>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4" style="max-width: 900px">
+      <section layout:fragment="content"></section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
+</html>

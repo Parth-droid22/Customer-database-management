@@ -1,0 +1,164 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+  layout:decorate="layout"
+>
+  <body>
+    <div layout:fragment="content">
+      <div class="wizard-wrap">
+        <!-- Progress stepper -->
+        <div class="stepper mb-4">
+          <div class="step active">
+            <span class="step-num">1</span><span class="step-label">Name</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <span class="step-num">2</span><span class="step-label">Email</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <span class="step-num">3</span
+            ><span class="step-label">Contact</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <span class="step-num">4</span
+            ><span class="step-label">Address</span>
+          </div>
+          <div class="step-line"></div>
+          <div class="step">
+            <span class="step-num">5</span><span class="step-label">Proof</span>
+          </div>
+        </div>
+
+        <div class="card p-4">
+          <div class="step-header mb-4">
+            <div class="step-tag">Step 1 of 5</div>
+            <h3 class="wizard-title">What's your name?</h3>
+            <p class="wizard-sub">We'll use this to identify your record.</p>
+          </div>
+
+          <form
+            th:action="@{/customer/details}"
+            th:object="${user}"
+            method="post"
+          >
+            <div class="mb-4">
+              <label class="form-label">Full Name</label>
+              <input
+                type="text"
+                th:field="*{name}"
+                class="form-control form-control-lg"
+                placeholder="e.g. Arjun Mehta"
+                required
+                autofocus
+              />
+            </div>
+
+            <button class="btn btn-primary w-100" type="submit">
+              Continue <i class="bi bi-arrow-right ms-2"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <style th:inline="none">
+      .wizard-wrap {
+        max-width: 500px;
+        margin: 0 auto;
+      }
+
+      /* Stepper */
+      .stepper {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+      }
+      .step {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+      .step-num {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1.5px solid rgba(255, 255, 255, 0.12);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 0.8rem;
+        font-weight: 700;
+        color: #6b6b80;
+        transition: all 0.3s;
+      }
+      .step.active .step-num {
+        background: #6c63ff;
+        border-color: #6c63ff;
+        color: #fff;
+        box-shadow: 0 0 15px rgba(108, 99, 255, 0.5);
+      }
+      .step.done .step-num {
+        background: rgba(67, 233, 123, 0.15);
+        border-color: #43e97b;
+        color: #43e97b;
+      }
+      .step-label {
+        font-size: 0.68rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: #6b6b80;
+      }
+      .step.active .step-label {
+        color: #9b95ff;
+      }
+      .step-line {
+        flex: 1;
+        height: 1px;
+        background: rgba(255, 255, 255, 0.08);
+        margin: 0 8px;
+        margin-bottom: 18px;
+      }
+
+      /* Step card */
+      .step-tag {
+        display: inline-block;
+        background: rgba(108, 99, 255, 0.1);
+        border: 1px solid rgba(108, 99, 255, 0.2);
+        border-radius: 20px;
+        padding: 0.2rem 0.75rem;
+        font-size: 0.72rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.8px;
+        color: #9b95ff;
+        margin-bottom: 0.6rem;
+      }
+      .wizard-title {
+        font-family: "Syne", sans-serif;
+        font-size: 1.5rem;
+        font-weight: 800;
+        letter-spacing: -0.3px;
+        color: #e8e8f0;
+        margin: 0.2rem 0 0.3rem;
+      }
+      .wizard-sub {
+        color: #6b6b80;
+        font-size: 0.875rem;
+        margin: 0;
+      }
+
+      .form-control-lg {
+        font-size: 1rem !important;
+        padding: 0.85rem 1.1rem !important;
+      }
+    </style>
+  </body>
+</html>

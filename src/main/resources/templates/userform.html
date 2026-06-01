@@ -1,0 +1,214 @@
+<!doctype html>
+<html
+  xmlns:th="http://www.thymeleaf.org"
+  xmlns:layout="http://www.ultraq.net.nz/web/thymeleaf/layout"
+  layout:decorate="layout"
+>
+  <body>
+    <div layout:fragment="content">
+      <div class="form-wrap">
+        <div class="form-header mb-4">
+          <a th:href="@{/users}" class="back-link"
+            ><i class="bi bi-arrow-left me-1"></i>Back to Users</a
+          >
+          <h2 class="page-title mt-2 mb-1">Add New User</h2>
+          <p class="page-sub">Fill in the details below to create a record.</p>
+        </div>
+
+        <div class="card p-4">
+          <form
+            th:action="@{/users/update/{id}(id=${user.id})}"
+            th:object="${user}"
+            method="post"
+          >
+            <div class="mb-4">
+              <label class="form-label">Full Name</label>
+              <input
+                type="text"
+                class="form-control"
+                th:field="*{name}"
+                placeholder="e.g. Riya Sharma"
+              />
+              <div
+                class="text-danger"
+                th:if="${#fields.hasErrors('name')}"
+                th:errors="*{name}"
+              ></div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Date of Birth</label>
+              <input type="date" class="form-control" th:field="*{dob}" />
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Email Address</label>
+              <input
+                type="email"
+                class="form-control"
+                th:field="*{email}"
+                placeholder="e.g. riya@example.com"
+              />
+              <div
+                class="text-danger"
+                th:if="${#fields.hasErrors('email')}"
+                th:errors="*{email}"
+              ></div>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Gender</label>
+              <select
+                class="form-control"
+                th:field="*{gender}"
+                style="background-color: #fff; color: #000"
+              >
+                <option value="">Select gender</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Phone Number</label>
+              <input
+                type="text"
+                class="form-control"
+                th:field="*{phone}"
+                placeholder="e.g. +91 98765 43210"
+              />
+            </div>
+
+            <div class="mb-4">
+              <label class="form-label">Identity Proof Type</label>
+              <select
+                class="form-control"
+                th:field="*{proof}"
+                id="editProofType"
+                onchange="updateEditProofLabel()"
+              >
+                <option value="">Select proof type</option>
+                <option value="Aadhar">Aadhar Card</option>
+                <option value="PAN">PAN Card</option>
+                <option value="Passport">Passport</option>
+              </select>
+            </div>
+
+            <div class="mb-4" id="editProofNumberWrap">
+              <label class="form-label" id="editProofNumberLabel"
+                >ID Number</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                th:field="*{proofNumber}"
+                id="editProofNumberInput"
+                placeholder="Enter ID number"
+              />
+              <div
+                class="text-muted mt-1"
+                id="editProofHint"
+                style="font-size: 0.78rem"
+              ></div>
+            </div>
+
+            <div class="d-flex gap-2">
+              <button class="btn btn-primary px-4">
+                <i class="bi bi-check2 me-1"></i>Save User
+              </button>
+              <a th:href="@{/users}" class="btn-cancel">Cancel</a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <style>
+      .form-wrap {
+        max-width: 520px;
+        margin: 0 auto;
+      }
+      .back-link {
+        color: #6b6b80;
+        text-decoration: none;
+        font-size: 0.82rem;
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        transition: color 0.2s;
+      }
+      .back-link:hover {
+        color: #9b95ff;
+      }
+      .page-title {
+        font-family: "Syne", sans-serif;
+        font-size: 1.8rem;
+        font-weight: 800;
+        letter-spacing: -0.5px;
+        color: #e8e8f0;
+      }
+      .page-sub {
+        color: #6b6b80;
+        font-size: 0.875rem;
+        margin: 0;
+      }
+      .btn-cancel {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        color: #6b6b80;
+        text-decoration: none;
+        padding: 0.65rem 1.2rem;
+        border-radius: 10px;
+        font-weight: 600;
+        font-size: 0.875rem;
+        transition: all 0.2s;
+        display: inline-flex;
+        align-items: center;
+      }
+      .btn-cancel:hover {
+        color: #e8e8f0;
+        background: rgba(255, 255, 255, 0.08);
+      }
+    </style>
+
+    <script th:inline="none">
+      const editProofConfig = {
+        Aadhar: {
+          label: "Aadhar Number",
+          placeholder: "e.g. 1234 5678 9012",
+          hint: "12-digit number on your Aadhar card",
+        },
+        PAN: {
+          label: "PAN Number",
+          placeholder: "e.g. ABCDE1234F",
+          hint: "10-character alphanumeric PAN",
+        },
+        Passport: {
+          label: "Passport Number",
+          placeholder: "e.g. A1234567",
+          hint: "8-character passport number",
+        },
+      };
+
+      function updateEditProofLabel() {
+        const val = document.getElementById("editProofType").value;
+        const cfg = editProofConfig[val];
+        const label = document.getElementById("editProofNumberLabel");
+        const input = document.getElementById("editProofNumberInput");
+        const hint = document.getElementById("editProofHint");
+        if (cfg) {
+          label.textContent = cfg.label;
+          input.placeholder = cfg.placeholder;
+          hint.textContent = cfg.hint;
+        } else {
+          label.textContent = "ID Number";
+          input.placeholder = "Enter ID number";
+          hint.textContent = "";
+        }
+      }
+
+      window.addEventListener("DOMContentLoaded", updateEditProofLabel);
+    </script>
+  </body>
+</html>
